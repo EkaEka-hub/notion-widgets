@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Notion Widget - Chart</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    html, body { margin:0; padding:0; background:transparent; }
+    .wrap { width:100%; height:100vh; display:flex; align-items:center; justify-content:center; padding:12px; box-sizing:border-box; }
+    .card { width:min(900px, 100%); border:1px solid rgba(0,0,0,.08); border-radius:16px; padding:16px; box-sizing:border-box; background:rgba(255,255,255,.9); }
+    .title { font: 600 16px/1.2 system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", sans-serif; margin:0 0 10px; }
+    .hint { font: 12px/1.3 system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", sans-serif; opacity:.65; margin:0 0 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <p class="title">이번 주 완료/미완료</p>
+      <p class="hint">샘플 그래프 (나중에 너 데이터로 바꾸면 됨)</p>
+      <canvas id="c"></canvas>
+    </div>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('c');
+
+    // ✅ 여기 숫자만 바꾸면 됨
+    const done = 7;
+    const todo = 5;
+
+    new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['완료', '미완료'],
+        datasets: [{
+          data: [done, todo],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          legend: { position: 'bottom' }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
